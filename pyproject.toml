@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flux-klein-studio"
+version = "0.1.0"
+description = "Local FLUX.2 Klein 4B Generate-and-Edit Gradio 6 studio optimized for 4 GB VRAM GPUs via stable-diffusion.cpp"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "gradio>=6.0,<7.0",
+    "httpx>=0.28,<1.0",
+    "huggingface-hub>=0.30,<2.0",
+    "pillow>=11.0,<13.0",
+    "pydantic>=2.10,<3.0",
+    "tqdm>=4.66,<5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10.0",
+    "respx>=0.22,<1.0",
+    "ruff>=0.9,<1.0",
+]
+
+[project.scripts]
+flux-klein-studio = "flux_klein.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
